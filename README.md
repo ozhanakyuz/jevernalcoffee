@@ -29,8 +29,30 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Prerequisites
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the project to GitHub, GitLab, or Bitbucket.
+2. Ensure `.env.local` is not committed (it is ignored via `.gitignore`). Use `.env.example` as reference.
+
+### Deploy on Vercel (Recommended)
+
+1. Go to [Vercel](https://vercel.com/new) and sign in with your Git provider.
+2. Import the repository. Vercel auto-detects Next.js and configures the build.
+3. Add environment variable:
+   - **Name:** `NEXT_PUBLIC_SITE_URL`
+   - **Value (temporary):** `https://[your-project].vercel.app` (use the URL Vercel assigns)
+   - **Value (production):** `https://jevernal.com` when using your custom domain
+4. Deploy. Your site will be live at `[your-project].vercel.app`.
+
+### Add Custom Domain
+
+1. In Vercel: Project → **Settings** → **Domains** → Add `jevernal.com`
+2. At your domain registrar (GoDaddy, Namecheap, etc.), add the DNS records Vercel provides (typically CNAME or A records).
+3. Update `NEXT_PUBLIC_SITE_URL` in Vercel environment variables to `https://jevernal.com`
+4. DNS propagation usually completes within 24 hours.
+
+### Alternative: Netlify
+
+Netlify also supports Next.js with zero configuration. Add the same `NEXT_PUBLIC_SITE_URL` environment variable in Site settings → Environment variables, then connect your Git repository.
